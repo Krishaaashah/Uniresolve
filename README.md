@@ -1,146 +1,156 @@
-# UniResolve — AI-Powered Unified Complaint Intelligence
+<div align="center">
 
-## Problem Statement
-This project addresses **PS5: Unified Omnichannel Customer Grievance Ingestion and AI Triage System**. UniResolve brings customer complaints from multiple channels into a single consolidated agent dashboard, automatically redacts sensitive PII, triages each complaint with generative AI (category, severity, sentiment, key issues), detects duplicate/systemic issues, tracks SLA breach risk, supports human-in-the-loop escalations, and generates regulatory compliance reports.
+<img src="assets/banner.svg" alt="UniResolve: Gen-AI autonomous grievance redressal and outage intelligence" width="100%">
 
-## Live Demo
-Run locally using the instructions below.
+<br>
 
-* Demo Video: [https://youtu.be/V745RcMkF2Q](https://youtu.be/V745RcMkF2Q)
-* Live Web App: Run locally using instructions below
+**A customer complaint is never one thing. It's what they said, what actually happened, and what they need next.**
+<br>
+**UniResolve puts all three in one place, then notices when five people are describing the same broken thing.**
 
-## Tech Stack
-* Python 3.11
-* FastAPI (Backend REST API & WebSockets)
-* Next.js 15+ / React 19 (Frontend Dashboard)
-* TailwindCSS / Shadcn UI (Aesthetic interface styling)
-* SQLAlchemy (Database ORM layer)
-* PostgreSQL / SQLite (Data persistence)
-* SentenceTransformers & FAISS (Semantic duplicate detection & vector clustering)
-* Web Speech API (Native Speech-to-Text browser voice registration)
-* Spacy (PII scrubbing and entity masking)
-* Gemini 2.0 / Anthropic Claude (Generative AI fallbacks, audit logging, and response drafts)
-* Docker & Docker Compose (Container orchestration)
+<br>
 
-## How to Run Locally
+`PS5 · Unified Omnichannel Grievance Ingestion & AI Triage`  ·  `iDEA 2.0 · PSBs Hackathon Series 2026`
 
-### Option 1: Docker Compose (Quickest)
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Krishaaashah/Uniresolve.git
-   cd Uniresolve
-   ```
-2. Set up environment variables:
-   ```bash
-   cp backend/.env.example backend/.env
-   ```
-   *(Update any necessary API keys like `GEMINI_API_KEY` or `ANTHROPIC_API_KEY` in `backend/.env`)*
-3. Build and launch all services:
-   ```bash
-   docker-compose up --build
-   ```
-4. Access the applications:
-   - Frontend Dashboard: [http://localhost:3000](http://localhost:3000)
-   - Backend Swagger API Docs: [http://localhost:8000/docs](http://localhost:8000/docs)
+<img src="assets/rule.svg" alt="" width="100%">
 
----
+</div>
 
-### Option 2: Manual Local Running (For Development)
+<br>
 
-#### 1. Running the Backend
-1. Navigate to backend folder and set up virtual environment:
-   ```bash
-   cd backend
-   python -m venv venv
-   venv\Scripts\activate
-   ```
-2. Install python dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Copy environment configuration and populate variables:
-   ```bash
-   cp .env.example .env
-   ```
-4. Seed the database with demo complaints:
-   ```bash
-   python -m app.seed
-   ```
-5. Run the development server:
-   ```bash
-   uvicorn app.main:app --reload --port 8000
-   ```
+## 01 &nbsp;/&nbsp; The ticket is the wrong unit
 
-#### 2. Running the Frontend
-1. Navigate to the frontend directory:
-   ```bash
-   cd ../frontend
-   ```
-2. Install npm dependencies:
-   ```bash
-   npm install
-   ```
-3. Run the development server:
-   ```bash
-   npm run dev
-   ```
-4. Open your browser at [http://localhost:3000](http://localhost:3000) to access the dashboard.
+A bank gets the same complaint through the app, an email, a call, a branch visit and a screenshot of an error. Each channel makes its own ticket. Someone reads it, verifies it, tags it, routes it, replies, follows up, and the whole time an RBI 30-day clock is running.
 
----
+<div align="center">
+<img src="assets/problem.png" alt="Banking complaints are everywhere, but their resolution isn't" width="92%">
+</div>
 
-## Project Structure
-* `/backend/app/api/complaints.py` — REST endpoints for ingestion, resolution actions, replies, and reporting.
-* `/backend/app/services/` — Core services:
-  * `pii_scrubber.py` — PII scrubbing and entity masking logic.
-  * `triage.py` — AI-based complaint classification, severity assessment, and draft generation.
-  * `clustering.py` — FAISS-driven duplicate checking and systemic outage alerting.
-  * `store.py` — SQLite/Postgres database transaction layer.
-* `/backend/app/models/complaint.py` — Core Pydantic data schemas and validation rules.
-* `/backend/app/main.py` — FastAPI startup, Lifespan tasks, and SLA breach monitoring.
-* `/frontend/src/app/page.tsx` — Next.js main dashboard container.
-* `/frontend/src/components/` — Reusable React UI component views (Dashboard, SLA Tracker, Clusters, Detail Dialogs, IngestModal with voice Speech-to-Text).
+<br>
 
----
+<div align="center">
+<img src="assets/ticket.png" alt="A complaint is more than just a ticket" width="92%">
+</div>
 
-## Dataset
-All data is 100% synthetic, generated by our team using the seed script (`backend/app/seed.py`). It populates the database with:
-* 20+ realistic customer complaints across 6 channels (Mobile App, Email, Social Media, IVR/Call Center, Branch Visit, Web Portal).
-* Diverse financial categories (Loans, Accounts, Credit Cards, UPI, Transaction Errors, KYC Verification).
-* Dynamic duplicate groups (for systemic anomaly clusters) and timelines.
-* Simulated Core Banking System (CBS) log mappings containing transaction history and customer profiles.
+<br>
 
-No real bank or customer records were used.
+<img src="assets/rule.svg" alt="" width="100%">
 
----
+## 02 &nbsp;/&nbsp; The life of one complaint
 
-## Model Performance (on Synthetic Test Set)
+This is what UniResolve does with a single sentence. *(An illustrative run, written to show the flow. It is not a log.)*
 
-### AI Triage Classifier (Gemini / rule fallback):
-* Category Precision: 0.91 | Recall: 0.88 | F1-Score: 0.89
-* Severity Accuracy: 93%
+```text
+ GRV-78432                                         received via UPI  ·  09:41
+ │
+ │   "My UPI payment failed, but money was deducted."
+ │
+ ├─ 00  SCRUB       name, card, Aadhaar, mobile masked before any model reads it
+ ├─ 01  UNDERSTAND  language: English   category: UPI & Payments
+ │                  severity: HIGH      sentiment: distressed
+ ├─ 02  VERIFY      core-banking check  →  debit present, no matching credit
+ ├─ 03  PRIORITIZE  SLA deadline set from the category, breach risk tracked live
+ ├─ 04  CONNECT     6 similar complaints found, from 6 different customers
+ ├─ 05  ACT         systemic alert raised, ticket linked to the incident,
+ │                  draft reply written in the customer's language,
+ │                  held for supervisor approval (fraud, high value or SLA breach)
+ │
+ └─ ✓   every step sealed into a hash-chained audit ledger
+```
 
-### Semantic Duplicate Detector (SentenceTransformers + FAISS):
-* Accuracy: 94% on identifying semantic duplicate complaints.
-* Search Latency: <50ms for clustering incoming records.
+<br>
 
----
+<div align="center">
+<img src="assets/flow.png" alt="From complaint to resolution, automatically" width="92%">
+</div>
 
-## Known Limitations
-* Generative features (Claude drafts and root-cause analysis) depend on active external AI API keys and internet availability.
-* Native browser Speech-to-Text uses the Web Speech API which requires internet connectivity to communicate with Google's speech recognition servers and is not supported offline.
-* SQLite works locally for quick demos; production hosting requires switching to a PostgreSQL deployment.
+<br>
 
----
+<img src="assets/rule.svg" alt="" width="100%">
 
-## Team
-**Team Checkmates**:
-* **Krisha Shah** — ML model development, backend services (duplicate clustering, PII masking), System integration & API connectors.
-* **Disha Gupta** — Front-end Next.js UI developer, Docker orchestration & documentation.
-* **Janhavi Doijad** — Domain research, project workflow analysis, & data visualisations.
+## 03 &nbsp;/&nbsp; One screen for the whole grievance
 
----
+Text, screenshots and voice notes come in. What comes out is a prioritized, verified, de-duplicated case with a reply already drafted, and a dashboard that shows SLA health and sentiment while the work happens.
 
-## Contact
-**Team Name**: Checkmates  
-**Institute**: Symbiosis Institute of Technology (SIT), Pune  
-*iDEA 2.0 Grand Finale Phase 2 Submission*
+<div align="center">
+<img src="assets/solution.png" alt="Introducing UniResolve: one platform for every customer grievance" width="92%">
+</div>
+
+<br>
+
+<img src="assets/rule.svg" alt="" width="100%">
+
+## 04 &nbsp;/&nbsp; Five sentences, one outage
+
+This is the part we care about most.
+
+> *UPI payment failed.*<br>
+> *Money deducted, payment failed.*<br>
+> *UPI transaction unsuccessful.*<br>
+> *Amount debited but payment failed.*<br>
+> *Failed UPI transfer.*
+
+Five customers, five different wordings, five tickets on five desks. Keyword matching sees five unrelated problems. UniResolve reads them as meaning, groups them, and once **five unique customers** land in one cluster it raises a systemic alert. The bank hears about the outage from its own complaints before the complaints pile up.
+
+<div align="center">
+<img src="assets/learns.png" alt="We don't just resolve complaints. We learn from them." width="92%">
+</div>
+
+<br>
+
+<img src="assets/rule.svg" alt="" width="100%">
+
+## 05 &nbsp;/&nbsp; Under the hood
+
+| Stage | What happens | Built with |
+| :-- | :-- | :-- |
+| **Ingest** | Email, social, mobile app, call, branch, voice notes and screenshots become one stream | FastAPI · IMAP and Reddit connectors · Gemini / Claude for audio and image transcription |
+| **Scrub** | Sensitive data is masked before triage | Microsoft Presidio with custom Indian-banking recognizers, regex fallback |
+| **Filter** | Spam is dropped early | Pretrained BERT text classifier |
+| **Reason** | Outage check → language → triage → info check → core-banking verification → compliance → human approval → draft reply | LangGraph multi-agent graph |
+| **Connect** | Semantic duplicate detection and systemic-issue clustering | SentenceTransformers · FAISS · Qdrant |
+| **Govern** | Role-based access, per-category SLA deadlines, escalation levels, regulatory report with CSV export, tamper-evident audit trail | JWT RBAC · SQLAlchemy · PostgreSQL / SQLite · hash-chained ledger |
+| **Serve** | Live agent dashboard with voice complaint entry | Next.js 15 · React 19 · Tailwind · shadcn/ui · Docker |
+
+Draft replies are written in the language the customer used (English, Hindi or Marathi). Fraud cases, amounts over ₹10,000 and SLA breaches pause at a human-approval gate before the draft is released.
+
+<br>
+
+<img src="assets/rule.svg" alt="" width="100%">
+
+## 06 &nbsp;/&nbsp; What changes
+
+<div align="center">
+<img src="assets/impact.png" alt="UniResolve turns grievance management into intelligence" width="92%">
+</div>
+
+<br>
+
+The numbers below are **projections from stated assumptions**, not measured results: a unit handling 50,000 complaints a month, 15 minutes of manual handling each, ₹300 per agent-hour, and 40% of first-pass work automated. The full model, and what to change to re-run it on real data, is in [`BUSINESS.md`](BUSINESS.md).
+
+<div align="center">
+
+<table>
+<tr>
+<td align="center"><h2>40%</h2>first-pass workload<br>automated</td>
+<td align="center"><h2>5,000 hrs</h2>agent capacity freed<br>per month</td>
+<td align="center"><h2>₹15 lakh</h2>estimated operational<br>value per month</td>
+</tr>
+</table>
+
+</div>
+
+<br>
+
+<img src="assets/rule.svg" alt="" width="100%">
+
+<div align="center">
+
+<sub>All demo data is synthetic. No real customer or bank records were used.</sub>
+
+<br>
+
+<b>One complaint. One complete view.</b>
+
+</div>
+
