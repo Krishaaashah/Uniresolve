@@ -126,17 +126,21 @@ Draft replies are written in the language the customer used (English, Hindi or M
 
 <br>
 
-The numbers below are **projections from stated assumptions**, not measured results: a unit handling 50,000 complaints a month, 15 minutes of manual handling each, ₹300 per agent-hour, and 40% of first-pass work automated. The full model, and what to change to re-run it on real data, is in [`BUSINESS.md`](BUSINESS.md).
+UniResolve is an AI-assisted grievance management project for banking teams. It brings complaints from digital and offline channels into one view, masks sensitive data, classifies topics and urgency, tracks SLA deadlines, and groups similar reports so teams can spot broader service issues.
+
+Agents can review a prioritized case with its context and a suggested reply. High-risk complaints can be held for supervisor approval, while the dashboard helps teams see recurring problems across customers and channels.
 
 <div align="center">
 
 <table>
 <tr>
-<td align="center"><h2>40%</h2>first-pass workload<br>automated</td>
-<td align="center"><h2>5,000 hrs</h2>agent capacity freed<br>per month</td>
-<td align="center"><h2>₹15 lakh</h2>estimated operational<br>value per month</td>
+<td align="center"><strong>Unified intake</strong><br>Complaints across channels</td>
+<td align="center"><strong>AI-assisted triage</strong><br>Topic, urgency and sentiment</td>
+<td align="center"><strong>Earlier signals</strong><br>Duplicates, SLA risk and patterns</td>
 </tr>
 </table>
+
+</div>
 
 </div>
 
