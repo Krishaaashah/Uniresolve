@@ -18,6 +18,14 @@
 
 <br>
 
+## Project video
+
+[▶ Watch the UniResolve project video (5:41)](https://github.com/Krishaaashah/Uniresolve/raw/refs/heads/main/assets/uniresolve-project.mp4)
+
+<br>
+
+<img src="assets/rule.svg" alt="" width="100%">
+
 ## 01 &nbsp;/&nbsp; The ticket is the wrong unit
 
 A bank gets the same complaint through the app, an email, a call, a branch visit and a screenshot of an error. Each channel makes its own ticket. Someone reads it, verifies it, tags it, routes it, replies, follows up, and the whole time an RBI 30-day clock is running.
