@@ -20,7 +20,13 @@
 
 ## Project video
 
-[▶ Play the UniResolve project video on GitHub (5:41)](https://github.com/Krishaaashah/Uniresolve/blob/main/assets/uniresolve-project.mp4)
+<div align="center">
+
+<a href="https://github.com/Krishaaashah/Uniresolve/blob/main/assets/uniresolve-project.mp4"><img src="assets/solution.png" alt="UniResolve project video preview — click to play on GitHub" width="92%"></a>
+
+<a href="https://github.com/Krishaaashah/Uniresolve/blob/main/assets/uniresolve-project.mp4">▶ Play the full UniResolve project video on GitHub (5:41)</a>
+
+</div>
 
 <br>
 
