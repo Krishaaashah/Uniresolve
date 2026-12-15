@@ -20,7 +20,7 @@
 
 ## Project video
 
-[▶ Watch the UniResolve project video (5:41)](https://github.com/Krishaaashah/Uniresolve/raw/refs/heads/main/assets/uniresolve-project.mp4)
+<video src="https://github.com/Krishaaashah/Uniresolve/raw/refs/heads/main/assets/uniresolve-project.mp4" controls width="100%">Your browser does not support embedded video playback.</video>
 
 <br>
 
