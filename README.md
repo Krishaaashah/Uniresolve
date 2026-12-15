@@ -142,8 +142,6 @@ Agents can review a prioritized case with its context and a suggested reply. Hig
 
 </div>
 
-</div>
-
 <br>
 
 <img src="assets/rule.svg" alt="" width="100%">
