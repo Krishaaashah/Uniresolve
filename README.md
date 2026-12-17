@@ -24,13 +24,22 @@
 
 <a href="https://github.com/Krishaaashah/Uniresolve/blob/main/assets/uniresolve-project.mp4"><img src="assets/solution.png" alt="UniResolve project video preview — click to play on GitHub" width="92%"></a>
 
-<a href="https://github.com/Krishaaashah/Uniresolve/blob/main/assets/uniresolve-project.mp4">▶ Play the full UniResolve project video on GitHub (5:41)</a>
+
+
+
+https://github.com/user-attachments/assets/d729f668-f936-42a3-95c5-fb3c2a815294
+
+
+
 
 </div>
 
 <br>
 
 <img src="assets/rule.svg" alt="" width="100%">
+
+
+
 
 ## 01 &nbsp;/&nbsp; The ticket is the wrong unit
 
